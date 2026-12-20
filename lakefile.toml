@@ -1,0 +1,7 @@
+name = "lean-agent-prover"
+defaultTargets = ["Theorems"]
+
+[[lean_lib]]
+name = "Theorems"
+# Build every file under Theorems/ so a new theorem needs no import list.
+globs = ["Theorems.+"]
