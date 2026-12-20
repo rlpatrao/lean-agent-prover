@@ -15,4 +15,5 @@ Prove lemmas from `blueprint.json`. If a name was given, prove only that lemma: 
    If either referee says FAIL for a lemma, send the reason to that lemma's prover and repeat steps 3 and 4
    for it. Stop after 3 rounds for a lemma.
 5. Run `python3 scripts/next_lemmas.py` again. Repeat from step 2 while new lemmas are ready.
-6. Run `python3 scripts/verify.py` and finish with its result: which lemmas passed and which are left.
+6. Run `python3 scripts/verify.py`, then `python3 scripts/render.py` to write `PROOFS.md`.
+   Finish with the verify result: which lemmas passed and which are left.

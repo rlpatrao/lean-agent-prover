@@ -1,5 +1,9 @@
 import Statements.expand_product
 
+/-- Take any natural numbers a and b.
+1. Distribute the right factor: (a + b)(a + b) = a(a + b) + b(a + b).
+2. Distribute again: this is (a·a + a·b) + (b·a + b·b).
+3. Since b·a = a·b, the middle terms are a·b + a·b = 2ab, and regrouping gives a·a + 2ab + b·b. -/
 theorem expand_product : Statement.expand_product := by
   unfold Statement.expand_product
   intro a b

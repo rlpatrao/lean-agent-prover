@@ -30,6 +30,7 @@ scripts/estimate_cost.py     Estimates tokens and cost before /prove runs anythi
 scripts/next_lemmas.py       Lists lemmas that are ready (dependencies proved).
 scripts/check.sh             Builds one proof file. Fails on errors or a leftover sorry.
 scripts/verify.py            Final check of every lemma: statement, type and axioms.
+scripts/render.py            Writes PROOFS.md: each lemma and its proof in plain English.
 docs/architecture.md         Flow diagram and walkthrough.
 ```
 
