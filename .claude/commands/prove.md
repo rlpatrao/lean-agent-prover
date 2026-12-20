@@ -1,14 +1,15 @@
 ---
-description: Prove every sorry in a Lean theorem file with the explorer, prover and checker agents
-argument-hint: Theorems/File.lean
+description: Prove the lemmas in blueprint.json with explorer, prover and referee agents
+argument-hint: "[lemma name, or leave empty for every ready lemma]"
 ---
-Prove the theorems in $ARGUMENTS.
+Prove lemmas from `blueprint.json`. If a name was given, prove only that lemma: $ARGUMENTS
 
-1. Read $ARGUMENTS and note each theorem's statement exactly as written.
-2. Ask the `explorer` agent for proof ideas for $ARGUMENTS.
-3. Ask the `prover` agent to prove $ARGUMENTS, passing it the explorer's ideas.
-4. Ask the `checker` agent to check $ARGUMENTS, passing it the original statements.
-5. If the checker says FAIL, send its reason to the `prover` and repeat steps 3 and 4.
-   Stop after 3 rounds.
-
-Finish with: which theorems Lean accepted, and any that are still `sorry`.
+1. Run `python3 scripts/next_lemmas.py` to list the lemmas that are ready.
+2. Start three `explorer` agents at once, one per strategy (automation, step by step, reuse),
+   each given every ready lemma.
+3. Start one `prover` agent per ready lemma, all at once, each given every idea for its lemma.
+4. Start two `referee` agents at once, each given every lemma whose prover said PASS.
+   If either referee says FAIL for a lemma, send the reason to that lemma's prover and repeat steps 3 and 4
+   for it. Stop after 3 rounds for a lemma.
+5. Run `python3 scripts/next_lemmas.py` again. Repeat from step 2 while new lemmas are ready.
+6. Run `python3 scripts/verify.py` and finish with its result: which lemmas passed and which are left.

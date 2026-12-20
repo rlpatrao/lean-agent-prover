@@ -1,17 +1,23 @@
 # Lean Agent Prover
 
 This project proves theorems in Lean 4 with a small team of Claude Code agents.
-Lean is the judge: a proof counts only when `scripts/check.sh` passes.
+Lean is the judge: a proof counts only when `scripts/verify.py` passes.
 
 ## How the project works
 
-- Each theorem lives in its own file under `Theorems/`, with `sorry` as the proof to fill in.
-- `/prove Theorems/File.lean` runs three agents, one job each:
-  1. `explorer` reads the theorem and suggests proof ideas. It edits nothing.
-  2. `prover` writes the proof and runs `scripts/check.sh` until Lean accepts it.
-  3. `checker` confirms Lean accepts the file, no `sorry` is left, and the theorem statements were not changed.
-- Never change a theorem's statement to make it easier to prove. Only the part after `:= by` may change.
-- Use core Lean 4 only (no Mathlib), so the project builds in seconds with no downloads.
+- `blueprint.json` is the lemma graph: each lemma has a name, a plain description,
+  and `depends_on`, the lemmas it builds on.
+- Each lemma has two files:
+  - `Statements/<name>.lean` defines `Statement.<name>`, what must be proved. Humans write these. Agents never edit them.
+  - `Proofs/<name>.lean` proves `theorem <name> : Statement.<name>`, starting from `sorry`.
+- `/prove` runs the agents, each with one job:
+  1. Three `explorer` agents at once, one per strategy, suggest proof ideas. They edit nothing.
+  2. One `prover` per ready lemma writes the proof and runs `scripts/check.sh` until Lean accepts it.
+  3. Two `referee` agents at once re-check each proof with `scripts/verify.py` and look for counterexamples.
+- `scripts/next_lemmas.py` lists the lemmas whose dependencies are all proved.
+- `scripts/verify.py` is the final word: statements unchanged since the last commit,
+  each proof has exactly its statement's type, and only Lean's three standard axioms are used.
+- Mathlib is available (`import Mathlib`), but prefer core Lean when it is enough, because it builds faster.
 
 ## Role
 

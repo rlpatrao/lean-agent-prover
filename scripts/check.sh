@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Usage: scripts/check.sh Theorems/SomeFile.lean
+# Usage: scripts/check.sh Proofs/some_lemma.lean
 # Passes only if Lean accepts the file and no proof is left as `sorry`.
 set -u
 
 file="${1:-}"
 if [ -z "$file" ]; then
-  echo "Usage: scripts/check.sh Theorems/SomeFile.lean"
+  echo "Usage: scripts/check.sh Proofs/some_lemma.lean"
   exit 2
 fi
 if [ ! -f "$file" ]; then
@@ -13,11 +13,15 @@ if [ ! -f "$file" ]; then
   exit 2
 fi
 
-output="$(lake env lean "$file" 2>&1)"
-lean_status=$?
+# Lake builds by module name, so Proofs/some_lemma.lean becomes Proofs.some_lemma.
+module="${file%.lean}"
+module="${module//\//.}"
+
+output="$(lake build "$module" 2>&1)"
+build_status=$?
 echo "$output"
 
-if [ $lean_status -ne 0 ]; then
+if [ $build_status -ne 0 ]; then
   echo "FAIL: Lean rejected $file"
   exit 1
 fi

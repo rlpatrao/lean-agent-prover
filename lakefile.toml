@@ -1,7 +1,17 @@
 name = "lean-agent-prover"
-defaultTargets = ["Theorems"]
+defaultTargets = ["Statements", "Proofs"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+# Must match the Lean version in lean-toolchain.
+rev = "v4.22.0"
+
+# Every file in a folder is built, so a new lemma needs no import list.
+[[lean_lib]]
+name = "Statements"
+globs = ["Statements.+"]
 
 [[lean_lib]]
-name = "Theorems"
-# Build every file under Theorems/ so a new theorem needs no import list.
-globs = ["Theorems.+"]
+name = "Proofs"
+globs = ["Proofs.+"]
