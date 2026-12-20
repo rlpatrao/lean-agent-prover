@@ -31,12 +31,10 @@ scripts/verify.py            Final check of every lemma: statement, type and axi
 
 ## The worked example
 
-Four lemmas, all proved by the agents and accepted by Lean 4.22.0:
+Two lemmas, both proved by the agents and accepted by Lean 4.22.0:
 
 | Lemma | Statement | Proof |
 |---|---|---|
-| two_plus_two | 2 + 2 = 4 | `rfl`: Lean computes both sides |
-| add_zero_right | n + 0 = n | `rfl`: true by the definition of addition |
 | expand_product | (a + b)(a + b) = a·a + 2ab + b·b | a `calc` chain: multiply out, swap b·a to a·b, regroup |
 | square_of_sum | (a + b)² = a² + 2ab + b² | a `calc` chain that reuses expand_product |
 
@@ -59,27 +57,28 @@ square_of_sum depends on expand_product in `blueprint.json`, so the agents prove
    lake build
    python3 scripts/verify.py
    ```
-   `All 4 lemmas verified` means Lean accepted every proof.
+   `All 2 lemmas verified` means Lean accepted every proof.
 
 ## Prove a new theorem
 
-1. Add an entry to `blueprint.json` with a name, a description and `depends_on`.
+1. Add an entry to `blueprint.json` with a name, a description and `depends_on` (here `["square_of_sum"]`).
 2. Write `Statements/<name>.lean`:
    ```lean
-   /-- Multiplying by one changes nothing. -/
-   def Statement.mul_one_right : Prop :=
-     ∀ x : Nat, x * 1 = x
+   /-- The cube of a sum: (a + b)^3 = a^3 + 3a^2b + 3ab^2 + b^3. -/
+   def Statement.cube_of_sum : Prop :=
+     ∀ a b : Nat, (a + b) ^ 3 = a ^ 3 + 3 * a ^ 2 * b + 3 * a * b ^ 2 + b ^ 3
    ```
 3. Write `Proofs/<name>.lean`, importing the statement and any dependencies:
    ```lean
-   import Statements.mul_one_right
+   import Statements.cube_of_sum
+   import Proofs.square_of_sum
 
-   theorem mul_one_right : Statement.mul_one_right := by
+   theorem cube_of_sum : Statement.cube_of_sum := by
      sorry
    ```
    Add `import Mathlib` at the top of either file if you need Mathlib.
 4. Commit the statement: `scripts/verify.py` fails if `Statements/` differs from the last commit.
-5. In Claude Code, from the project folder, run `/prove` (every ready lemma) or `/prove mul_one_right`.
+5. In Claude Code, from the project folder, run `/prove` (every ready lemma) or `/prove cube_of_sum`.
 
 ## Going further
 

@@ -1,15 +1,5 @@
 [
   {
-    "name": "two_plus_two",
-    "description": "Warm-up: two plus two is four.",
-    "depends_on": []
-  },
-  {
-    "name": "add_zero_right",
-    "description": "Warm-up: adding zero to any natural number leaves it unchanged.",
-    "depends_on": []
-  },
-  {
     "name": "expand_product",
     "description": "Multiplying out (a + b)(a + b) gives a*a + 2ab + b*b.",
     "depends_on": []
@@ -17,6 +7,8 @@
   {
     "name": "square_of_sum",
     "description": "The square of a sum: (a + b)^2 = a^2 + 2ab + b^2. Follows from expand_product.",
-    "depends_on": ["expand_product"]
+    "depends_on": [
+      "expand_product"
+    ]
   }
 ]
