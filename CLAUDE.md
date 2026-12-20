@@ -10,7 +10,9 @@ Lean is the judge: a proof counts only when `scripts/verify.py` passes.
 - Each lemma has two files:
   - `Statements/<name>.lean` defines `Statement.<name>`, what must be proved. Humans write these. Agents never edit them.
   - `Proofs/<name>.lean` proves `theorem <name> : Statement.<name>`, starting from `sorry`.
-- `/prove` runs the agents, each with one job:
+- `/prove` first runs `scripts/estimate_cost.py`, shows the estimate and asks "Proceed? yes/no".
+  Never start an agent without the user's yes.
+- After a yes, `/prove` runs the agents, each with one job:
   1. Three `explorer` agents at once, one per strategy, suggest proof ideas. They edit nothing.
   2. One `prover` per ready lemma writes the proof and runs `scripts/check.sh` until Lean accepts it.
   3. Two `referee` agents at once re-check each proof with `scripts/verify.py` and look for counterexamples.

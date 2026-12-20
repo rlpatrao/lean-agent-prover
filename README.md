@@ -26,6 +26,7 @@ Proofs/<name>.lean           The proof (written by the agents)
 .claude/agents/prover.md     Writes one proof and runs the check until Lean accepts it.
 .claude/agents/referee.md    Re-checks finished proofs and looks for counterexamples.
 .claude/commands/prove.md    /prove: runs the agents over the lemma graph.
+scripts/estimate_cost.py     Estimates tokens and cost before /prove runs anything.
 scripts/next_lemmas.py       Lists lemmas that are ready (dependencies proved).
 scripts/check.sh             Builds one proof file. Fails on errors or a leftover sorry.
 scripts/verify.py            Final check of every lemma: statement, type and axioms.
@@ -82,6 +83,9 @@ square_of_sum depends on expand_product in `blueprint.json`, so the agents prove
    Add `import Mathlib` at the top of either file if you need Mathlib.
 4. Commit the statement: `scripts/verify.py` fails if `Statements/` differs from the last commit.
 5. In Claude Code, from the project folder, run `/prove` (every ready lemma) or `/prove cube_of_sum`.
+   It first shows a cost estimate and asks "Proceed? yes/no". Nothing runs without your yes.
+   You can also run the estimate on its own: `python3 scripts/estimate_cost.py`.
+   Prices and token assumptions are at the top of that file; set `MODEL` to the model your session uses.
 
 ## Going further
 
