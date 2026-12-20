@@ -13,6 +13,8 @@ The setup follows the same pattern as large agent-driven formal proofs, kept del
 - **Statements apart from proofs:** humans write `Statements/`, agents write `Proofs/`, so agents cannot quietly weaken what is being proved.
 - **A final check:** `scripts/verify.py` confirms each statement is unchanged, each proof has exactly its statement's type, and only Lean's three standard axioms are used (`propext`, `Classical.choice`, `Quot.sound`).
 
+See [docs/architecture.md](docs/architecture.md) for a diagram of the flow.
+
 ## What's inside
 
 ```
@@ -27,6 +29,7 @@ Proofs/<name>.lean           The proof (written by the agents)
 scripts/next_lemmas.py       Lists lemmas that are ready (dependencies proved).
 scripts/check.sh             Builds one proof file. Fails on errors or a leftover sorry.
 scripts/verify.py            Final check of every lemma: statement, type and axioms.
+docs/architecture.md         Flow diagram and walkthrough.
 ```
 
 ## The worked example
